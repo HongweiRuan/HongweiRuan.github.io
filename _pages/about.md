@@ -10,7 +10,7 @@ redirect_from:
 
 <span class='anchor' id='about-me'></span>
 
-Hi, I'm Hongwei, an M.S. student in Computer Science at UC San Diego, where I work in the Autonomous Vehicle Laboratory under the guidance of Prof. [Henrik I. Christensen](https://hichristensen.com/). I also work closely with the [VAIL](https://vail-ucla.github.io/) lab at UCLA, led by Prof. [Bolei Zhou](https://boleizhou.github.io/).
+Hi, I'm Hongwei, an M.S. student in Computer Science at UC San Diego, where I conduct research in the Autonomous Vehicle Laboratory, directed by Prof. [Henrik I. Christensen](https://hichristensen.com/). I also work closely with the [VAIL](https://vail-ucla.github.io/) lab at UCLA, led by Prof. [Bolei Zhou](https://boleizhou.github.io/).
 
 My research interests center on physical intelligence and reliable real-world autonomy. Within this space, I focus on closed-loop policy evaluation and improvement, turning interactive feedback into a unified foundation for diagnosing failure modes and refining agent policies.
 

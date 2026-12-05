@@ -7,7 +7,7 @@
 
 # Site Settings
 title                    : "Hongwei Ruan"
-description              : "End-to-end autonomous driving, closed-loop policy learning, and neural simulation."
+description              : "Hongwei Ruan, MSCS at UC San Diego. Research on autonomous driving, embodied AI, and neural simulation."
 repository               : "HongweiRuan/HongweiRuan.github.io"
 google_scholar_stats_use_cdn : true
 
@@ -23,7 +23,8 @@ baidu_site_verification  :  # get baidu_site_verification from https://ziyuan.ba
 author:
   name             : "Hongwei Ruan"
   avatar           : "images/profile.jpg"
-  bio              : "M.S. Student @ UC San Diego"
+  bio              : "MSCS @ UC San Diego"
+  keywords         : ["Autonomous Driving", "Embodied AI", "Neural Simulation"]
   location         : "San Diego, CA"
   employer         :
   pubmed           : 

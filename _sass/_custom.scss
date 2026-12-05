@@ -485,6 +485,33 @@ $btn-variants: (
   }
 }
 
+/* Sidebar research keywords: one per line, quiet. */
+.author__urls .author__keywords {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15em;
+  margin-bottom: 1.1em;
+  color: #4b5563;
+  font-size: 0.9em;
+  line-height: 1.45;
+  white-space: normal;
+}
+
+/* Phone/tablet copy of the keywords, under the bio (the desktop list is hidden there). */
+.author__keywords-sm { display: none; }
+
+@media (max-width: #{$large - 1px}) {
+  .sidebar .author__keywords-sm {
+    display: flex;
+    flex-direction: column;
+    gap: 0.05em;
+    margin: 0.45em 0 0;
+    color: #4b5563;
+    font-size: 0.82em;
+    line-height: 1.4;
+  }
+}
+
 /* Desktop sidebar: plain contact rows, not buttons. */
 .author__urls li { margin-bottom: 0.35em; }
 

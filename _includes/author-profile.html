@@ -11,13 +11,14 @@
   <div class="author__content">
     <h3 class="author__name">{{ author.name }}</h3>
     {% if author.bio %}<p class="author__bio">{{ author.bio }}</p>{% endif %}
+    {% if author.keywords %}<p class="author__keywords-sm">{% for k in author.keywords %}<span>{{ k }}</span>{% endfor %}</p>{% endif %}
   </div>
 
   <div class="author__urls-wrapper">
     <!-- <button class="jbtn jbtn--inverse">More Info & Contact</button> -->
     <ul class="author__urls social-icons">
-      {% if site.description %}
-        <li><div style="white-space: normal; margin-bottom: 1em;">{{ site.description }}</div></li>
+      {% if author.keywords %}
+        <li class="author__keywords">{% for k in author.keywords %}<span>{{ k }}</span>{% endfor %}</li>
       {% endif %}
       {% if author.location %}
         <li class="author__loc">{% include icons/pin.svg %}{{ author.location }}</li>
