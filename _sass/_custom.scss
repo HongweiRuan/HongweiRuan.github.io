@@ -7,6 +7,11 @@ $ink         : #1a1d23;
 $muted       : #6b7280;
 $hairline    : #e8eaee;
 
+/* Page background: one soft tone instead of pure white. */
+:root { --page-bg: #fafaf7; }
+
+html, body, .masthead { background-color: var(--page-bg); }
+
 body {
   -webkit-font-smoothing: antialiased;
   font-feature-settings: "cv11", "ss01";
@@ -84,23 +89,46 @@ ul.news {
 
   li {
     display: grid;
-    grid-template-columns: 5.2em 1fr;
-    gap: 0.8em;
-    padding: 0.45em 0;
-    border-bottom: 1px dashed $hairline;
+    grid-template-columns: max-content 1fr;   /* dates share one format, so columns align */
+    column-gap: 1.25em;
+    align-items: baseline;                /* date and text share one baseline */
     margin: 0;
+    padding: 0.6em 0;
+    border-bottom: 1px solid #ecece7;
+    line-height: 1.6;
 
+    &:first-child { padding-top: 0.2em; }
     &:last-child { border-bottom: none; }
   }
 
   .news-date {
     color: $muted;
-    font-size: 0.86em;
+    font-size: 0.84em;
     font-variant-numeric: tabular-nums;
-    padding-top: 0.12em;
+    letter-spacing: 0.01em;
   }
 
-  a { font-weight: 600; }
+  /* One accent per line: the name is semibold ink; the pill carries the color. */
+  a,
+  .page__content & a {
+    color: $ink;
+    font-weight: 600;
+    text-decoration-color: rgba($accent, 0.35);
+    text-decoration-thickness: 1px;
+
+    &:hover {
+      color: $accent;
+      text-decoration-color: $accent;
+    }
+  }
+
+  /* Slimmer pill, centered on the text line. */
+  .venue {
+    padding: 0.04em 0.6em;
+    font-size: 0.72em;
+    line-height: 1.5;
+    vertical-align: 0.12em;
+  }
 }
 
 /* ---------- Paper cards ---------- */
@@ -186,33 +214,8 @@ ul.news {
 .paper-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4em;
+  gap: 0.45em;
   margin-bottom: 0.6em;
-
-  a, .page__content & a {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35em;
-    padding: 0.2em 0.75em;
-    border: 1px solid $hairline;
-    border-radius: 7px;
-    font-size: 0.8em;
-    font-weight: 500;
-    color: $ink;
-    background: #fff;
-    text-decoration: none;
-    transition: border-color .15s, color .15s, background .15s;
-
-    i { font-size: 1.05em; color: $muted; transition: color .15s; }
-
-    &:hover {
-      border-color: rgba($accent, 0.45);
-      color: $accent;
-      background: rgba($accent, 0.04);
-
-      i { color: $accent; }
-    }
-  }
 }
 
 .paper-tldr {
@@ -240,21 +243,20 @@ ul.edu {
     margin: 0;
   }
 
+  /* Round school marks: the logo fills the circle, no tile around it. */
   .edu-logo {
     flex: 0 0 auto;
-    width: 2.6em;
-    height: 2.6em;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: 1px solid $hairline;
-    border-radius: 10px;
-    background: #fff;
+    width: 2.5em;
+    height: 2.5em;
+    border-radius: 50%;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06);
 
     img {
-      width: 72%;
-      height: 72%;
-      object-fit: contain;
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
   }
 
@@ -395,43 +397,6 @@ ul.edu {
     gap: 0.45em;
     padding: 0;
     font-size: 1em;
-
-    a {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4em;
-      padding: 0.45em 0.9em;
-      border: 1px solid $hairline;
-      border-radius: 8px;
-      background: #fff;
-      color: $ink;
-      font-size: 0.85em;
-      font-weight: 500;
-      line-height: 1.2;
-      text-decoration: none;
-
-      i { color: $muted; }
-
-      &:hover {
-        text-decoration: none;
-        border-color: rgba($accent, 0.45);
-        color: $accent;
-
-        i { color: $accent; }
-      }
-    }
-  }
-}
-
-/* ---------- Larger tap targets for paper links on phones ---------- */
-@media (max-width: #{$medium - 1px}) {
-  .paper-links {
-    gap: 0.45em;
-
-    a, .page__content & a {
-      padding: 0.42em 0.85em;
-      font-size: 0.85em;
-    }
   }
 }
 
@@ -455,4 +420,116 @@ ul.edu {
 
   ul.edu .edu-logo { grid-row: span 2; }
   ul.edu .edu-date { grid-column: 2; }
+}
+
+/* ---------- Link chips (.jbtn; the template already owns .btn) ----------
+   Flat and quiet: white chip, hairline border, brand-colored icon.
+   Hover adds a faint tint of the same color; no motion. */
+$btn-variants: (
+  arxiv:   #b31b1b,
+  project: $accent,
+  code:    #24292f,
+  data:    #d98a00,
+  email:   #1e8e5a,
+  scholar: #4285f4,
+);
+
+.jbtn,
+.page__content a.jbtn,
+.author__urls_sm a.jbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38em;
+  margin: 0;
+  padding: 0.22em 0.62em;
+  border: 1px solid #e4e4df;
+  border-radius: 6px;
+  background: #fff;
+  color: $ink;
+  font-size: 0.78em;
+  font-weight: 500;
+  line-height: 1.35;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+
+  &:hover {
+    border-color: var(--edge, #cfcfc9);
+    background: var(--tint, #fff);
+    color: $ink;
+    text-decoration: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $accent;
+    outline-offset: 2px;
+  }
+}
+
+.jbtn__ico {
+  display: inline-flex;
+  flex: 0 0 auto;
+  color: var(--hue, #{$accent});
+
+  .ico {
+    width: 1.05em;
+    height: 1.05em;
+  }
+}
+
+@each $name, $c in $btn-variants {
+  .jbtn--#{$name} {
+    --hue: #{$c};
+    --tint: #{mix(#fff, $c, 95%)};
+    --edge: #{rgba($c, 0.35)};
+  }
+}
+
+/* Desktop sidebar: plain contact rows, not buttons. */
+.author__urls li { margin-bottom: 0.35em; }
+
+.author__urls a.jbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  margin: 0;
+  padding: 0.1em 0;
+  border: 0;
+  background: none;
+  color: $ink;
+  font-size: 0.85em;
+  font-weight: 400;
+  text-decoration: none;
+
+  &:hover {
+    background: none;
+    color: $ink;
+    text-decoration: underline;
+    text-decoration-color: var(--edge, #cfcfc9);
+    text-underline-offset: 3px;
+  }
+}
+
+.author__loc {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  color: $muted;
+  font-size: 0.85em;
+
+  .ico {
+    width: 1.05em;
+    height: 1.05em;
+    color: #8a8f98;
+  }
+}
+
+/* Larger tap targets on phones. */
+@media (max-width: #{$medium - 1px}) {
+  .jbtn,
+  .page__content a.jbtn,
+  .author__urls_sm a.jbtn {
+    padding: 0.36em 0.75em;
+    font-size: 0.82em;
+  }
 }

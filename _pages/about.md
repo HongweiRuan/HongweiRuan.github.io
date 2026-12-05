@@ -30,10 +30,10 @@ My research interests center on physical intelligence and reliable real-world au
     <div class="paper-authors">Yuxin Bao*, <span class="me">Hongwei Ruan*</span>, Luobin Wang, Seth Z. Zhao, Ziyang Leng, Zihan Zhang, Yu Zeng, Rowan McAllister, Henrik Christensen, Bolei Zhou</div>
     <div class="paper-venue"><span class="venue arxiv">arXiv 2026</span><span class="venue-full">Preprint</span></div>
     <div class="paper-links">
-      <a href="https://arxiv.org/abs/2609.26618"><i class="ai ai-arxiv"></i>arXiv</a>
-      <a href="https://navsafe-vail.github.io/"><i class="fas fa-globe"></i>Project</a>
-      <a href="https://github.com/VAIL-UCLA/NavSafe-infty"><i class="fab fa-github"></i>Code</a>
-      <a href="https://huggingface.co/datasets/c13752hz/NavSafe"><i class="fas fa-database"></i>Dataset</a>
+      <a class="jbtn jbtn--arxiv" href="https://arxiv.org/abs/2609.26618"><span class="jbtn__ico">{% include icons/arxiv.svg %}</span>arXiv</a>
+      <a class="jbtn jbtn--project" href="https://navsafe-vail.github.io/"><span class="jbtn__ico">{% include icons/globe.svg %}</span>Project</a>
+      <a class="jbtn jbtn--code" href="https://github.com/VAIL-UCLA/NavSafe-infty"><span class="jbtn__ico">{% include icons/github.svg %}</span>Code</a>
+      <a class="jbtn jbtn--data" href="https://huggingface.co/datasets/c13752hz/NavSafe"><span class="jbtn__ico">{% include icons/huggingface.svg %}</span>Dataset</a>
     </div>
     <p class="paper-tldr">A closed-loop benchmark that replays safety-critical real-world scenarios in reconstructed photorealistic environments and measures how driving policies react.</p>
   </div>
@@ -46,9 +46,9 @@ My research interests center on physical intelligence and reliable real-world au
     <div class="paper-authors">Seth Z. Zhao*, Luobin Wang*, <span class="me">Hongwei Ruan</span>, Yuxin Bao, Yilan Chen, Ziyang Leng, Abhijit Ravichandran, Honglin He, Zewei Zhou, Xu Han, Abhishek Peri, Zhiyu Huang, Pranav Desai, Henrik Christensen, Jiaqi Ma, Bolei Zhou</div>
     <div class="paper-venue"><span class="venue corl">CoRL 2026</span><span class="venue-full">Conference on Robot Learning</span></div>
     <div class="paper-links">
-      <a href="https://arxiv.org/abs/2604.10856"><i class="ai ai-arxiv"></i>arXiv</a>
-      <a href="https://vail-ucla.github.io/BridgeSim/"><i class="fas fa-globe"></i>Project</a>
-      <a href="https://github.com/VAIL-UCLA/BridgeSim"><i class="fab fa-github"></i>Code</a>
+      <a class="jbtn jbtn--arxiv" href="https://arxiv.org/abs/2604.10856"><span class="jbtn__ico">{% include icons/arxiv.svg %}</span>arXiv</a>
+      <a class="jbtn jbtn--project" href="https://vail-ucla.github.io/BridgeSim/"><span class="jbtn__ico">{% include icons/globe.svg %}</span>Project</a>
+      <a class="jbtn jbtn--code" href="https://github.com/VAIL-UCLA/BridgeSim"><span class="jbtn__ico">{% include icons/github.svg %}</span>Code</a>
     </div>
     <p class="paper-tldr">Shows why policies that score well in open-loop evaluation fail in closed-loop deployment (observational domain shift and objective mismatch), and proposes a practical remedy.</p>
   </div>
@@ -60,12 +60,12 @@ My research interests center on physical intelligence and reliable real-world au
 
 <ul class="edu">
   <li>
-    <span class="edu-logo"><img src="images/edu/ucsd.svg" alt="UC San Diego logo"></span>
+    <span class="edu-logo"><img src="images/edu/ucsd-seal.png" alt="UC San Diego logo"></span>
     <span class="edu-body"><span class="edu-school">University of California, San Diego</span><span class="edu-degree">M.S. in Computer Science</span></span>
     <span class="edu-date">2025 – now</span>
   </li>
   <li>
-    <span class="edu-logo"><img src="images/edu/umich.svg" alt="University of Michigan logo"></span>
+    <span class="edu-logo"><img src="images/edu/umich-seal.png" alt="University of Michigan logo"></span>
     <span class="edu-body"><span class="edu-school">University of Michigan, Ann Arbor</span><span class="edu-degree">B.S. in Computer Science</span></span>
     <span class="edu-date">2021 – 2025</span>
   </li>
