@@ -537,6 +537,9 @@ $btn-variants: (
   }
 }
 
+/* Same size, icon box and gap as the link rows below, so the labels share one left edge.
+   `.author__urls` in the selector beats the template's `.author__urls li` font size. */
+.author__urls .author__loc,
 .author__loc {
   display: flex;
   align-items: center;
